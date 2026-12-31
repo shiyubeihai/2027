@@ -1,6 +1,6 @@
 # 2027 日志本
 
-一日一页的年度日志本。单文件网页应用，无外部依赖，双击 `index.html` 即可离线使用。
+一日一页的年度日志本。单文件网页应用，可安装为 PWA（桌面 / 手机），离线可用。
 
 ## 功能
 
@@ -17,27 +17,51 @@
 
 | 文件 | 说明 |
 |---|---|
-| `index.html` | 应用本体（单文件，约 1.3 MB） |
-| `README.md` | 本说明 |
+| `index.html` | 应用本体（约 1.3 MB，圆体字体内嵌其中） |
+| `manifest.json` | PWA 应用清单：名称、图标、standalone 显示 |
+| `sw.js` | Service Worker：缓存页面与图标，离线可用 |
+| `icons/` | 应用图标：`icon-180.png`、`icon-192.png`、`icon-512.png`、`icon-maskable-512.png` |
+| `serve.js` | 本地预览用的静态服务器（Bun，仅监听 127.0.0.1） |
+| `本地预览.command` | macOS 双击启动本地预览并打开浏览器 |
 | `.nojekyll` | GitHub Pages 用，跳过 Jekyll 构建 |
 | `.gitignore` | 忽略 `.DS_Store` |
+
+## 本地预览 / 本地安装 PWA
+
+直接双击 `index.html`（`file://`）可以正常写日记，但浏览器不允许 `file://` 注册 Service Worker，所以**不能从文件安装成 PWA**。本地安装需要走 `http://localhost`：
+
+1. 双击 `本地预览.command`（或在文件夹里运行 `bun serve.js`）。
+2. 浏览器会自动打开 `http://localhost:8787/`；用 **Chrome 或 Edge**（Cherry Studio 内置预览不行）。
+3. 点地址栏右侧的「安装」图标，或菜单 → 投放、保存和分享 → 将页面作为应用安装。
+4. 使用期间保持终端窗口开着；关掉终端，本地服务就停了。
+
+也可以指定端口：`bun serve.js 8790`。用完后按 `Ctrl+C` 停止。
+
+> 本地 `localhost` 安装的版本只在本地服务运行时可用，数据也只在 `localhost` 这个网址下。长期使用请部署到 GitHub Pages，从 https 网址安装。
 
 ## 部署到 GitHub Pages
 
 1. 在 GitHub 新建仓库，例如 `riji-2027`。
-2. 把本文件夹里的文件上传到仓库根目录（`index.html` 要在根目录）。
+2. 把本文件夹里的文件全部上传到仓库根目录（`index.html`、`manifest.json`、`sw.js`、`icons/` 要在根目录；`.nojekyll`、`.gitignore` 用网页上传时看不到，可跳过）。
 3. 打开仓库的 **Settings → Pages → Build and deployment**：Source 选 **Deploy from a branch**，Branch 选 `main`、目录选 `/(root)`，保存。
-4. 等一两分钟，访问 `https://<你的用户名>.github.io/riji-2027/`。
+4. 等一两分钟，用 Chrome 打开 `https://<你的用户名>.github.io/riji-2027/`，点地址栏的安装图标即可装到桌面 / 手机主屏幕。
 
-仓库若用了别的名字，把上面地址里的 `riji-2027` 换掉即可。
+仓库若用了别的名字，把上面地址里的 `riji-2027` 换掉即可。所有路径都是相对路径，放在仓库子目录或自定义域名下也能用。
+
+## 更新内容
+
+- 一般只改 `index.html`：重新上传即可。`sw.js` 是「缓存优先 + 后台更新」，已安装的客户端下次打开会自动换新。
+- 想强制所有设备**立刻**换新：把 `sw.js` 里的 `const CACHE = 'riji-2027-v1';` 改成 `v2`、`v3`……；新增静态文件时也记得加进 `sw.js` 的 `ASSETS`。
+- 上传后如果浏览器还显示旧版，强制刷新一次（`Cmd+Shift+R`）。
 
 ## 数据说明
 
 - 所有内容只保存在本机浏览器：文字在 localStorage，照片在 IndexedDB，不会上传到任何服务器。
-- 换设备、换浏览器、换网址或清理浏览器数据前，先在「备份」里导出 JSON。
-- **本地双击打开的数据与 GitHub Pages 上的数据互不相通**：迁移时在旧地址「导出备份」，到新地址「导入备份」即可。
+- 同一个网址下，浏览器标签页和安装后的桌面应用共用同一份数据。
+- 换设备、换浏览器、换网址（例如从 `localhost` 换到 GitHub Pages）或清理浏览器数据前，先在「备份」里导出 JSON，再到新地址「导入备份」。
 
-## 字体与资料
+## 图标与字体
 
+- 图标为本项目自绘：朱砂底、宋体「廿七」与 2027。
 - 圆体 BHRound 为江城圆体（基于思源黑体）子集，遵循 SIL Open Font License 1.1，许可文本内嵌在 `index.html` 中。
 - 农历、二十四节气与纪念日数据取自「一刻花开」专注计时器（始于北海）。

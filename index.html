@@ -6,6 +6,7 @@
   单文件网页应用，双击即可运行；数据保存在本机浏览器，不联网、无外部依赖。
   日历中的农历、二十四节气与纪念日资料，取自「一刻花开」专注计时器（始于北海）。
   内置圆体 BHRound 为江城圆体（基于思源黑体）子集，遵循 SIL Open Font License 1.1。
+  PWA 外壳：同目录的 manifest.json、sw.js、icons/；本地预览用 serve.js / 本地预览.command。
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -14,6 +15,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="2027 日志本">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
 <meta name="format-detection" content="telephone=no">
 <title>2027 日志本 · 一日一页</title>
 <style>
@@ -2731,6 +2736,17 @@ init().catch(function(err){
   }catch(e){}
 });
 
+})();
+</script>
+
+<script>
+/* PWA：装到桌面后离线可用。本地双击（file://）打开时不会注册；需要 http(s) 或 localhost */
+(function(){
+  var ok = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if(!ok || !('serviceWorker' in navigator)) return;
+  addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
 })();
 </script>
 </body>
