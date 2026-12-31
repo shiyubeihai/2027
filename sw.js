@@ -1,7 +1,7 @@
 /* 2027 日志本 的 service worker
    策略：缓存优先 + 后台更新（stale-while-revalidate）
-   改了页面内容不必动这里，下次打开自动换新；只有想强制所有设备立刻换新时，才把 CACHE 的 v1 改成 v2、v3…… */
-const CACHE = 'riji-2027-v1';
+   改了页面内容不必动这里，下次打开自动换新；只有想强制所有设备立刻换新时，才把 CACHE 的 v2 改成 v3、v4…… */
+const CACHE = 'riji-2027-v2';
 
 const ASSETS = [
   './',
