@@ -1,0 +1,5 @@
+/* 内置圆体 BHRound：江城圆体 400W 子集（简繁常用字），SIL OFL 1.1；许可文本见 index.html #font-license 与 fonts/NOTICE.txt
+   单独成文件、按需加载，避免约 1.2MB 的 base64 字体阻塞首屏渲染 */
+@font-face{font-family:'BHRound';font-style:normal;font-weight:400;font-display:swap;src:url('./fonts/round-1.woff2') format('woff2');unicode-range:U+20-6211}
+@font-face{font-family:'BHRound';font-style:normal;font-weight:400;font-display:swap;src:url('./fonts/round-2.woff2') format('woff2');unicode-range:U+6212-8D99}
+@font-face{font-family:'BHRound';font-style:normal;font-weight:400;font-display:swap;src:url('./fonts/round-3.woff2') format('woff2');unicode-range:U+8D9F-FFEF}

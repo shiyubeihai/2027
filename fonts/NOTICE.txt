@@ -1,0 +1,10 @@
+2027 日志本 内置圆体说明
+========================
+
+文件：round-1.woff2、round-2.woff2、round-3.woff2（按 unicode-range 分片的子集字体）
+源字体：江城圆体 JiangCheng YuanTi 400W（基于思源黑体 Source Han Sans 派生）
+版权：Copyright 江城圆体原作者；源流为 Source Han Sans (Adobe)
+许可：SIL Open Font License 1.1（完整文本见同目录 OFL.txt，或 index.html 末尾 #font-license）
+
+字符集：GB2312 一级汉字 3755 字 + 繁简转换涉及的常用繁体字约 1140 字 + 基本拉丁与通用标点。
+未收录的生僻字会自动回退到系统字体。
