@@ -13,7 +13,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F6F0E2">
 <meta name="author" content="始于北海">
-<meta name="version" content="1.6.1">
+<meta name="version" content="1.7.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="2027 日志本">
@@ -383,9 +383,41 @@
   .add-memo:disabled{opacity:.4;cursor:default}
 
   /* 收支 */
-  .ledger-list{display:flex;flex-direction:column}
-  .ledger-row{display:flex;align-items:center;gap:9px;padding:5px 0;border-bottom:1px dashed var(--line)}
-  .ledger-row:focus-within{border-bottom-color:var(--accent)}
+  .ledger-box{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:10px 11px 10px}
+  .ledger-add{display:flex;flex-direction:column;gap:8px}
+  .ledger-add-row{display:flex;align-items:center;gap:8px}
+  .lg-types{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
+  .lg-type{height:34px;padding:0 11px;border:0;background:transparent;color:var(--ink-2);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.04em;line-height:1}
+  .lg-type + .lg-type{border-left:1px solid var(--line)}
+  .lg-type:hover{color:var(--ink)}
+  .lg-type.on[data-type="in"]{background:var(--ink);color:var(--paper)}
+  .lg-type.on[data-type="out"]{background:var(--c-out);color:var(--on-accent)}
+  .lg-amount-wrap{flex:1;min-width:0;display:flex;align-items:baseline;gap:3px;border-bottom:1px solid var(--line);padding:2px 1px 4px}
+  .lg-amount-wrap:focus-within{border-bottom-color:var(--accent)}
+  .lg-yen{flex:none;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:13px;font-weight:700;color:var(--ink-3)}
+  .ledger-add[data-type="in"] .lg-yen{color:var(--ink)}
+  .ledger-add[data-type="out"] .lg-yen{color:var(--c-out)}
+  .lg-amount{
+    flex:1;min-width:0;height:32px;border:0;background:transparent;outline:none;padding:0;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:18px;font-weight:650;
+    font-variant-numeric:tabular-nums;color:var(--ink);caret-color:var(--accent);
+  }
+  .lg-amount::placeholder{color:var(--ink-3);opacity:.55;font-weight:500}
+  .lg-add{
+    flex:none;height:38px;padding:0 14px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);
+    font-size:12.5px;font-weight:600;letter-spacing:.04em;line-height:1;
+  }
+  .lg-add:hover{filter:brightness(1.06)}
+  .lg-note{
+    flex:1;min-width:0;height:34px;border:0;border-bottom:1px dashed var(--line);background:transparent;outline:none;padding:0;
+    font-family:inherit;font-size:15px;color:var(--ink);caret-color:var(--accent);
+  }
+  .lg-note:focus{border-bottom-color:var(--accent)}
+  .lg-note::placeholder{color:var(--ink-3);opacity:.72}
+  .ledger-entries{display:flex;flex-direction:column}
+  .ledger-entries.has-items{margin-top:10px;border-top:1px dashed var(--line)}
+  .ledger-entry{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .ledger-empty{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink-3);letter-spacing:.02em}
   .ledger-tag{
     flex:none;min-width:42px;text-align:center;padding:4px 8px 5px;border-radius:8px;border:1px solid var(--line);
     background:transparent;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
@@ -393,14 +425,26 @@
   }
   .ledger-tag.in{color:var(--ink)}
   .ledger-tag.out{color:var(--c-out)}
-  .ledger-input{
-    flex:1;min-width:0;height:36px;border:0;background:transparent;outline:none;padding:0;
-    font-family:inherit;font-size:16px;color:var(--ink);caret-color:var(--accent);
+  .ledger-entry-main{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}
+  .ledger-amount{flex:none;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:14.5px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap}
+  .ledger-amount.in{color:var(--ink)}
+  .ledger-amount.out{color:var(--c-out)}
+  .ledger-note{flex:1;min-width:0;font-size:13.5px;color:var(--ink-2);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ledger-del{flex:none;width:26px;height:26px;border:0;background:transparent;color:var(--ink-3);font-size:17px;line-height:1;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 0 2px}
+  .ledger-del:hover{color:var(--danger);background:var(--wash)}
+  .ledger-sum{display:flex;gap:6px;margin-top:10px}
+  .ledger-sum[hidden]{display:none}
+  .ls-item{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:6px 8px 7px;border-radius:9px;background:var(--surface);border:1px solid var(--line-2)}
+  .ls-item span{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:10px;color:var(--ink-3);letter-spacing:.08em}
+  .ls-item b{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ls-item b.out,.ls-item b.neg{color:var(--c-out)}
+  @media (max-width:520px){
+    .ledger-sum{flex-direction:column;gap:0;padding:3px 3px 0}
+    .ls-item{flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 4px;border:0;border-radius:0;background:transparent}
+    .ls-item span{flex:none}
+    .ls-item b{flex:none;font-size:13px;overflow:visible;text-overflow:clip}
   }
-  .ledger-input::placeholder{color:var(--ink-3);opacity:.72}
-  .ledger-cnt{flex:none;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:10px;color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:36px;text-align:right}
-  .ledger-cnt.near{color:var(--accent);font-weight:600}
-  .time-row{gap:10px;margin-top:12px;padding:7px 10px 7px 9px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+  .time-row{display:flex;align-items:center;gap:10px;margin-top:12px;padding:7px 10px 7px 9px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
   .time-row:focus-within{border-color:var(--accent);background:var(--surface)}
   .time-cell{flex:1;min-width:0;display:flex;align-items:center;gap:6px;cursor:pointer}
   .ledger-tag.time{min-width:0;padding:4px 7px 5px;color:var(--ink-2)}
@@ -482,6 +526,40 @@
   .plan-st[data-s="1"].on .box{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   .plan-st[data-s="2"].on{color:var(--c-term);font-weight:650}
   .plan-st[data-s="2"].on .box{background:var(--c-term);border-color:var(--c-term);color:var(--on-accent)}
+  .pane-sep{height:1px;margin:22px 0 16px;background:var(--line)}
+  .plan-count.at-limit{color:var(--accent);font-weight:700}
+  .note-add{margin-top:12px;padding:10px 11px 11px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);display:flex;flex-direction:column;gap:8px}
+  .note-add-row{display:flex;align-items:center;gap:8px}
+  .note-add .note-date-wrap{flex:1}
+  .note-date-wrap{display:inline-flex;align-items:center;gap:6px;min-width:0}
+  .note-date-wrap > span{flex:none;font-size:11.5px;color:var(--ink-3);letter-spacing:.04em}
+  .note-date{
+    min-width:0;height:30px;border:0;background:transparent;outline:none;padding:0;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:12.5px;font-weight:600;
+    font-variant-numeric:tabular-nums;color:var(--ink);color-scheme:light;letter-spacing:.02em;
+  }
+  .note-date::-webkit-calendar-picker-indicator{opacity:.5;cursor:pointer;width:15px;height:15px}
+  .note-date:focus::-webkit-calendar-picker-indicator{opacity:.9}
+  body[data-dark="1"] .note-date::-webkit-calendar-picker-indicator{filter:invert(1) brightness(1.7);opacity:.65}
+  .note-new{
+    flex:1;min-width:0;min-height:36px;border:0;border-bottom:1px dashed var(--line);background:transparent;outline:none;padding:6px 0 5px;
+    font-family:inherit;font-size:15px;line-height:1.5;color:var(--ink);caret-color:var(--accent);resize:none;overflow:hidden;display:block;
+  }
+  .note-new:focus{border-bottom-color:var(--accent)}
+  .note-new::placeholder{color:var(--ink-3);opacity:.72}
+  .note-add-btn{flex:none;height:34px;padding:0 13px;border-radius:9px;font-size:12.5px;font-weight:600;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .note-add-btn:hover{filter:brightness(1.06);color:var(--on-accent)}
+  .note-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .note-card{border:1px solid var(--line);border-radius:12px;padding:7px 10px 7px 11px;background:var(--surface-2)}
+  .note-card:focus-within{border-color:var(--accent)}
+  .note-card-top{display:flex;align-items:center;gap:6px}
+  .note-card .note-date{height:26px}
+  .note-wk{flex:none;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
+  .note-wk:empty{display:none}
+  .note-del{flex:none;margin-left:auto;width:26px;height:26px;border:0;background:transparent;color:var(--ink-3);font-size:17px;line-height:1;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 0 2px}
+  .note-del:hover{color:var(--danger);background:var(--wash)}
+  .note-text{display:block;width:100%;min-height:30px;border:0;background:transparent;outline:none;padding:2px 0 3px;font-family:inherit;font-size:15px;line-height:1.5;color:var(--ink);caret-color:var(--accent);resize:none;overflow:hidden}
+  .note-text::placeholder{color:var(--ink-3);opacity:.72}
   .pane{display:none}
   .pane.active{display:block}
   .pane-title{font-size:13.5px;font-weight:650;color:var(--ink);margin:0 0 4px;letter-spacing:.03em}
@@ -925,6 +1003,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <p class="pane-desc">写下 2027 年想完成的几件事，最多 20 项；每项后面勾选状态：未开始、进行中、已完成。</p>
       <div class="plan-list" id="planList"></div>
       <button class="btn block bg-add" id="addPlan" type="button">＋ 添加一条计划</button>
+      <div class="pane-sep" aria-hidden="true"></div>
+      <div class="plan-head"><p class="pane-title">记事卡片</p><span class="plan-count" id="cntCards">0 / 500</span></div>
+      <p class="pane-desc">随手记下一件小事。每张卡片自带记事日期，日期可改；最多 500 张，每张 50 字。</p>
+      <div class="note-add">
+        <div class="note-add-row">
+          <label class="note-date-wrap"><span>日期</span><input class="note-date" id="cardDate" type="date" min="2027-01-01" max="2027-12-31" value="2027-01-01" aria-label="记事日期"></label>
+          <span class="plan-count" id="cntCardText">0 / 50</span>
+        </div>
+        <div class="note-add-row">
+          <textarea class="note-new" id="cardText" maxlength="50" rows="1" placeholder="写一张卡片…" aria-label="卡片内容" spellcheck="false"></textarea>
+          <button class="btn note-add-btn" id="addCard" type="button">添加</button>
+        </div>
+      </div>
+      <div class="note-list" id="cardList"></div>
     </section>
 
     <section class="pane" data-pane="backup" role="tabpanel">
@@ -937,11 +1029,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <input type="file" id="importFile" accept=".json,application/json" hidden>
         <button class="btn danger" id="btnClear" type="button">清空 2027 年内容</button>
       </div>
-      <p class="note">备份文件包含全年文字、照片、收支、天气、年度计划、背景和字体设置。导入会覆盖当前内容。</p>
+      <p class="note">备份文件包含全年文字、照片、收支、天气、年度计划、记事卡片、背景和字体设置。导入会覆盖当前内容。</p>
     </section>
 
   </div>
-  <div class="drawer-foot"><span>版本 <b id="aboutVer">1.6.1</b></span><i aria-hidden="true"></i><span>© 始于北海</span></div>
+  <div class="drawer-foot"><span>版本 <b id="aboutVer">1.7.0</b></span><i aria-hidden="true"></i><span>© 始于北海</span></div>
 </aside>
 
 <!-- 图片灯箱 -->
@@ -980,11 +1072,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* ==================================================================
    基础常量
    ================================================================== */
-var YEAR = 2027, TOTAL_DAYS = 365, APP_VERSION = '1.6.1';
-var LIMITS = { remember:500, daily:500, memoCount:6, memo:50, ledger:50, planCount:20, plan:50, photos:4, imgBytes:500000, bgBytes:300*1024, customBgs:12 };
+var YEAR = 2027, TOTAL_DAYS = 365, APP_VERSION = '1.7.0';
+var LIMITS = { remember:500, daily:500, memoCount:6, memo:50, ledgerCount:50, ledgerNote:50, ledgerMax:9999999999, planCount:20, plan:50, cardCount:500, card:50, photos:4, imgBytes:500000, bgBytes:300*1024, customBgs:12 };
 var DAYS_KEY = 'riji.2027.days.v1';
 var PREFS_KEY = 'riji.2027.prefs.v1';
 var PLAN_KEY = 'riji.2027.plan.v1';
+var CARDS_KEY = 'riji.2027.cards.v1';
 var IMG_META_KEY = 'riji.2027.imgmeta.v1';
 var IMG_DATA_PREFIX = 'riji.2027.imgdata.';
 var BG_DATE = '__bg__';
@@ -1385,11 +1478,13 @@ function normalizeDay(rec){
   if(!rec || typeof rec !== 'object') return null;
   var remember = typeof rec.remember === 'string' ? sliceChars(rec.remember, LIMITS.remember) : '';
   var daily = typeof rec.daily === 'string' ? sliceChars(rec.daily, LIMITS.daily) : '';
-  var income = typeof rec.income === 'string' ? sliceChars(rec.income, LIMITS.ledger) : '';
-  var expense = typeof rec.expense === 'string' ? sliceChars(rec.expense, LIMITS.ledger) : '';
   var weather = normalizeWeather(rec.weather);
   var wake = normTime(rec.wake);
   var sleep = normTime(rec.sleep);
+  var ledger = normalizeLedger(rec.ledger);
+  if(!ledger.length && (typeof rec.income === 'string' || typeof rec.expense === 'string')){
+    ledger = migrateLegacyLedger(rec.income, rec.expense);
+  }
   var memos = [];
   if(Array.isArray(rec.memos)){
     for(var i = 0; i < rec.memos.length && memos.length < LIMITS.memoCount; i++){
@@ -1400,8 +1495,45 @@ function normalizeDay(rec){
       memos.push({ t:t, d:!!(m && m.d) });
     }
   }
-  if(!remember.trim() && !daily.trim() && !memos.length && !income.trim() && !expense.trim() && !weather.length && !wake && !sleep) return null;
-  return { remember:remember, daily:daily, income:income, expense:expense, weather:weather, wake:wake, sleep:sleep, memos:memos };
+  if(!remember.trim() && !daily.trim() && !memos.length && !ledger.length && !weather.length && !wake && !sleep) return null;
+  return { remember:remember, daily:daily, ledger:ledger, weather:weather, wake:wake, sleep:sleep, memos:memos };
+}
+function normalizeLedger(arr){
+  var out = [], seen = {};
+  if(!Array.isArray(arr)) return out;
+  for(var i = 0; i < arr.length && out.length < LIMITS.ledgerCount; i++){
+    var e = arr[i];
+    if(!e || typeof e !== 'object') continue;
+    var type = e.type === 'in' ? 'in' : (e.type === 'out' ? 'out' : '');
+    if(!type) continue;
+    var amt = typeof e.amount === 'number' ? e.amount : parseFloat(e.amount);
+    if(!isFinite(amt) || amt < 0) continue;
+    var cents = Math.round(amt * 100);
+    if(cents > LIMITS.ledgerMax) cents = LIMITS.ledgerMax;
+    var note = typeof e.note === 'string' ? sliceChars(e.note, LIMITS.ledgerNote).trim() : '';
+    if(cents <= 0 && !note) continue;
+    var id = (typeof e.id === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(e.id) && !seen[e.id]) ? e.id : uid('l');
+    seen[id] = 1;
+    out.push({ id:id, type:type, amount:cents / 100, note:note });
+  }
+  return out;
+}
+function firstAmountInText(text){
+  var m = String(text || '').match(/(\d[\d,]*(?:\.\d{1,2})?)/);
+  if(!m) return 0;
+  var n = parseFloat(m[1].replace(/,/g, ''));
+  if(!isFinite(n) || n <= 0) return 0;
+  var cents = Math.round(n * 100);
+  if(cents > LIMITS.ledgerMax) return 0;
+  return cents / 100;
+}
+function migrateLegacyLedger(income, expense){
+  var out = [];
+  var ti = typeof income === 'string' ? sliceChars(income, LIMITS.ledgerNote).trim() : '';
+  var to = typeof expense === 'string' ? sliceChars(expense, LIMITS.ledgerNote).trim() : '';
+  if(ti) out.push({ id:'legacy-in', type:'in', amount:firstAmountInText(ti), note:ti });
+  if(to) out.push({ id:'legacy-out', type:'out', amount:firstAmountInText(to), note:to });
+  return out;
 }
 function normTime(v){ return (typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v)) ? v : ''; }
 function normalizePlanItem(item){
@@ -1478,6 +1610,40 @@ function loadPlanFromStorage(){
 }
 function savePlan(){
   var ok = safeSet(PLAN_KEY, JSON.stringify({ v:1, plan:state.plan }));
+  if(!ok) toast('保存失败：浏览器存储空间不足，请先导出备份', 4000);
+  return ok;
+}
+function normalizeCardItem(item){
+  if(!item || typeof item !== 'object') return null;
+  var t = typeof item.t === 'string' ? sliceChars(item.t, LIMITS.card).trim() : '';
+  if(!t || !isDateKey(item.date)) return null;
+  var id = (typeof item.id === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(item.id)) ? item.id : uid('c');
+  var ts = +item.ts;
+  if(!isFinite(ts) || ts <= 0) ts = 0;
+  return { id:id, date:item.date, t:t, ts:ts };
+}
+function normalizeCards(arr){
+  var out = [], seen = {};
+  if(!Array.isArray(arr)) return out;
+  for(var i = 0; i < arr.length && out.length < LIMITS.cardCount; i++){
+    var it = normalizeCardItem(arr[i]);
+    if(!it) continue;
+    if(seen[it.id]) it.id = uid('c');
+    seen[it.id] = 1;
+    out.push(it);
+  }
+  return out;
+}
+function loadCardsFromStorage(){
+  var raw = safeGet(CARDS_KEY);
+  if(!raw) return [];
+  try{
+    var obj = JSON.parse(raw);
+    return normalizeCards(obj && Array.isArray(obj.cards) ? obj.cards : obj);
+  }catch(e){ return []; }
+}
+function saveCards(){
+  var ok = safeSet(CARDS_KEY, JSON.stringify({ v:1, cards:state.cards }));
   if(!ok) toast('保存失败：浏览器存储空间不足，请先导出备份', 4000);
   return ok;
 }
@@ -1728,7 +1894,8 @@ var state = {
   current:'2027-01-01', calView:{ y:YEAR, m:1 },
   photoMeta:[], photoGroups:{}, bgMeta:{}, bgData:{},
   photoReady:false, currentShots:[], shotsLoading:false, shotToken:0, photoBusy:false, photoBusyDate:null,
-  memoRows:[], weather:[], plan:[], planRows:[], saveTimer:null, dirty:false, lbIdx:0
+  memoRows:[], weather:[], plan:[], planRows:[], ledger:[], ledgerType:'out', cards:[], cardsTimer:null,
+  saveTimer:null, dirty:false, lbIdx:0
 };
 var modalResolve = null, toastTimer = null, lastLimitToast = 0;
 var flipTimer = null, flipLeaves = [], flipAnims = [], bgToken = 0;
@@ -1976,6 +2143,121 @@ function deletePlanRow(i){
 }
 
 /* ==================================================================
+   记事卡片（设置 → 计划下半部分）
+   ================================================================== */
+function cardWeekday(k){ return isDateKey(k) ? WEEK_S[parseKey(k).w] : ''; }
+function defaultCardDate(){
+  var tk = realTodayKey();
+  if(isDateKey(tk)) return tk;
+  return isDateKey(state.current) ? state.current : (YEAR + '-01-01');
+}
+function renderCardDateDefault(force){
+  var inp = $('#cardDate'); if(!inp) return;
+  if(force || !isDateKey(inp.value)) inp.value = defaultCardDate();
+}
+function findCardIndex(id){
+  for(var i = 0; i < state.cards.length; i++){ if(state.cards[i].id === id) return i; }
+  return -1;
+}
+function renderCards(){
+  var list = $('#cardList');
+  if(list){
+    list.innerHTML = state.cards.map(function(c){
+      var idAttr = escHtml(c.id);
+      return '<div class="note-card" data-id="' + idAttr + '">' +
+        '<div class="note-card-top">' +
+          '<label class="note-date-wrap"><input class="note-date card-date" type="date" min="2027-01-01" max="2027-12-31" aria-label="记事日期"></label>' +
+          '<span class="note-wk">' + cardWeekday(c.date) + '</span>' +
+          '<button class="note-del" type="button" data-act="card-del" data-id="' + idAttr + '" aria-label="删除这张卡片" title="删除">×</button>' +
+        '</div>' +
+        '<textarea class="note-text card-text" maxlength="50" rows="1" placeholder="写一张卡片…" spellcheck="false" aria-label="卡片内容"></textarea>' +
+      '</div>';
+    }).join('');
+    var cards = list.querySelectorAll('.note-card');
+    state.cards.forEach(function(c, i){
+      var el = cards[i]; if(!el) return;
+      var di = el.querySelector('.card-date'), ti = el.querySelector('.card-text');
+      if(di) di.value = c.date;
+      if(ti){ ti.value = c.t; autoGrow(ti); }
+    });
+  }
+  updateCardsUI();
+}
+function updateCardsUI(){
+  var n = state.cards.length, full = n >= LIMITS.cardCount;
+  var c = $('#cntCards'); if(c){ c.textContent = n + ' / ' + LIMITS.cardCount; c.classList.toggle('at-limit', full); }
+  var btn = $('#addCard'); if(btn){ btn.disabled = full; btn.textContent = full ? '已达 500 条' : '添加'; }
+  var inp = $('#cardText'); if(inp) inp.placeholder = full ? '已达 500 条上限' : '写一张卡片…';
+}
+function updateCardTextCounter(){
+  var inp = $('#cardText'), c = $('#cntCardText'); if(!inp || !c) return;
+  var n = charLen(inp.value);
+  c.textContent = n + ' / ' + LIMITS.card;
+  c.classList.toggle('at-limit', n >= LIMITS.card);
+}
+function commitCards(){
+  if(state.cardsTimer){ clearTimeout(state.cardsTimer); state.cardsTimer = null; }
+  var out = [];
+  state.cards.forEach(function(c){
+    var t = sliceChars(String(c.t == null ? '' : c.t), LIMITS.card).trim();
+    if(t && isDateKey(c.date)) out.push({ id:c.id, date:c.date, t:t, ts:+c.ts || 0 });
+  });
+  state.cards = out.slice(0, LIMITS.cardCount);
+  return saveCards();
+}
+function scheduleCardsSave(){
+  if(state.cardsTimer) clearTimeout(state.cardsTimer);
+  state.cardsTimer = setTimeout(function(){ state.cardsTimer = null; commitCards(); }, 350);
+}
+function addCard(){
+  if(state.cards.length >= LIMITS.cardCount){ toast('卡片最多 500 条'); return; }
+  var ti = $('#cardText'), di = $('#cardDate');
+  if(!ti || !di) return;
+  enforceLimit(ti, LIMITS.card);
+  var t = ti.value.trim(), date = di.value;
+  if(!t){ toast('先写点什么，再添加卡片'); ti.focus(); return; }
+  if(!isDateKey(date)){ toast('请选择 2027 年内的日期'); di.focus(); return; }
+  state.cards.unshift({ id:uid('c'), date:date, t:t, ts:Date.now() });
+  saveCards();
+  ti.value = '';
+  updateCardTextCounter();
+  autoGrow(ti);
+  renderCards();
+  ti.focus();
+  try{ ti.scrollIntoView({ block:'nearest' }); }catch(e){}
+}
+function onCardTextInput(inp){
+  var card = inp.closest('.note-card'); if(!card) return;
+  var i = findCardIndex(card.dataset.id); if(i < 0) return;
+  enforceLimit(inp, LIMITS.card);
+  autoGrow(inp);
+  state.cards[i].t = inp.value;
+  scheduleCardsSave();
+}
+function onCardDateChange(inp){
+  var card = inp.closest('.note-card'); if(!card) return;
+  var i = findCardIndex(card.dataset.id); if(i < 0) return;
+  if(!isDateKey(inp.value)){ toast('日期需在 2027 年内'); inp.value = state.cards[i].date; return; }
+  state.cards[i].date = inp.value;
+  var wk = card.querySelector('.note-wk'); if(wk) wk.textContent = cardWeekday(inp.value);
+  commitCards();
+}
+function onCardBlur(inp){
+  var card = inp.closest('.note-card'); if(!card) return;
+  var i = findCardIndex(card.dataset.id); if(i < 0) return;
+  var before = state.cards.length;
+  state.cards[i].t = inp.value;
+  commitCards();
+  if(state.cards.length !== before) renderCards();
+}
+function deleteCard(id){
+  var i = findCardIndex(id); if(i < 0) return;
+  state.cards.splice(i, 1);
+  commitCards();
+  renderCards();
+}
+
+/* ==================================================================
    渲染：日历 / 统计
    ================================================================== */
 function renderCalendar(){
@@ -2039,7 +2321,7 @@ function updateBackupSummary(){
   var all = {};
   Object.keys(state.days).forEach(function(k){ all[k] = 1; });
   Object.keys(state.photoGroups).forEach(function(k){ if(state.photoGroups[k].length) all[k] = 1; });
-  el.innerHTML = '本机现有：<b>' + Object.keys(all).length + '</b> 天记录 · <b>' + totalPhotos() + '</b> 张照片 · <b>' + (state.plan ? state.plan.length : 0) + '</b> 项年度计划<br>记得 / 日常各 500 字，备忘 6 条 × 50 字，收支各 50 字，照片 4 张 / 天。';
+  el.innerHTML = '本机现有：<b>' + Object.keys(all).length + '</b> 天记录 · <b>' + totalPhotos() + '</b> 张照片 · <b>' + (state.plan ? state.plan.length : 0) + '</b> 项年度计划 · <b>' + (state.cards ? state.cards.length : 0) + '</b> 张卡片<br>记得 / 日常各 500 字，备忘 6 条 × 50 字，收支按笔记录、每日自动合计，照片 4 张 / 天。';
 }
 
 /* ==================================================================
@@ -2222,18 +2504,123 @@ function enforceLimit(el, max){
   var cps = Array.from(el.value);
   if(cps.length > max){ el.value = cps.slice(0, max).join(''); limitToast(max); }
 }
-function updateLedgerCounter(el, cntSel){
-  var c = $(cntSel); if(!c || !el) return;
-  var n = charLen(el.value);
-  c.textContent = n + '/' + LIMITS.ledger;
-  c.classList.toggle('near', n >= LIMITS.ledger - 10);
+function parseMoneyInput(raw){
+  var s = String(raw == null ? '' : raw).replace(/[\s,，¥￥]/g, '');
+  if(!s) return { ok:false, msg:'请输入金额' };
+  if(s.charAt(0) === '.') s = '0' + s;
+  s = s.replace(/^0+(?=\d)/, '');
+  if(!/^\d+(\.\d{1,2})?$/.test(s)) return { ok:false, msg:'金额请填数字，最多两位小数' };
+  var parts = s.split('.');
+  var cents = parseInt(parts[0], 10) * 100 + (parts[1] ? parseInt((parts[1] + '00').slice(0, 2), 10) : 0);
+  if(!(cents > 0)) return { ok:false, msg:'金额要大于 0' };
+  if(cents > LIMITS.ledgerMax) return { ok:false, msg:'单笔金额最多 99,999,999.99' };
+  return { ok:true, cents:cents, value:cents / 100 };
+}
+function fmtCents(cents){
+  var neg = cents < 0; cents = Math.abs(cents);
+  var s = String(Math.floor(cents / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  var c = cents % 100;
+  return (neg ? '-' : '') + s + '.' + (c < 10 ? '0' + c : c);
+}
+function ledgerTotals(list){
+  var inc = 0, outc = 0;
+  (list || []).forEach(function(e){
+    var c = Math.round((+e.amount || 0) * 100);
+    if(e.type === 'in') inc += c; else outc += c;
+  });
+  return { inc:inc, out:outc, bal:inc - outc };
+}
+function ledgerAmountText(e){
+  var cents = Math.round((+e.amount || 0) * 100);
+  return (e.type === 'in' ? '+¥' : '-¥') + fmtCents(cents);
+}
+function updateLedgerTypeUI(){
+  var root = $('#paperIn'); if(!root) return;
+  var type = state.ledgerType === 'in' ? 'in' : 'out';
+  var wrap = root.querySelector('.ledger-add');
+  if(wrap) wrap.setAttribute('data-type', type);
+  root.querySelectorAll('.lg-type').forEach(function(b){
+    var on = b.dataset.type === type;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function renderLedger(){
+  var list = state.ledger || [];
+  var box = $('#ledgerEntries');
+  if(box){
+    if(!list.length){
+      box.classList.remove('has-items');
+      box.innerHTML = '<div class="ledger-empty">今天还没有记账，填好金额后点「记一笔」。</div>';
+    } else {
+      box.classList.add('has-items');
+      box.innerHTML = list.map(function(e){
+        var tag = e.type === 'in' ? '收入' : '支出';
+        var noteHtml = e.note ? '<span class="ledger-note">' + escHtml(e.note) + '</span>' : '';
+        return '<div class="ledger-entry" data-id="' + escHtml(e.id) + '">' +
+          '<span class="ledger-tag ' + e.type + '">' + tag + '</span>' +
+          '<div class="ledger-entry-main"><span class="ledger-amount ' + e.type + '">' + ledgerAmountText(e) + '</span>' + noteHtml + '</div>' +
+          '<button class="ledger-del" type="button" data-act="ledger-del" data-id="' + escHtml(e.id) + '" aria-label="删除这笔' + tag + '" title="删除">×</button>' +
+        '</div>';
+      }).join('');
+    }
+  }
+  var sum = $('#ledgerSum');
+  if(sum){
+    if(!list.length){
+      sum.hidden = true; sum.innerHTML = '';
+    } else {
+      var t = ledgerTotals(list);
+      var incText = '¥' + fmtCents(t.inc), outText = '¥' + fmtCents(t.out);
+      var balText = (t.bal < 0 ? '-' : '') + '¥' + fmtCents(Math.abs(t.bal));
+      sum.hidden = false;
+      sum.innerHTML =
+        '<div class="ls-item"><span>收入</span><b class="in" title="' + incText + '">' + incText + '</b></div>' +
+        '<div class="ls-item"><span>支出</span><b class="out" title="' + outText + '">' + outText + '</b></div>' +
+        '<div class="ls-item"><span>结余</span><b class="' + (t.bal < 0 ? 'neg' : '') + '" title="' + balText + '">' + balText + '</b></div>';
+    }
+  }
+  var cnt = $('#cntLedger');
+  if(cnt){
+    cnt.textContent = list.length + ' / ' + LIMITS.ledgerCount + ' 笔';
+    cnt.classList.toggle('at-limit', list.length >= LIMITS.ledgerCount);
+  }
+  updateLedgerTypeUI();
+}
+function pickLedgerType(type){
+  state.ledgerType = type === 'in' ? 'in' : 'out';
+  updateLedgerTypeUI();
+  var amt = $('#ledAmount'); if(amt) amt.focus();
+}
+function addLedgerEntry(){
+  var amtEl = $('#ledAmount'), noteEl = $('#ledNote');
+  if(!amtEl || !noteEl) return;
+  if((state.ledger || []).length >= LIMITS.ledgerCount){ toast('每天最多记 50 笔'); return; }
+  var parsed = parseMoneyInput(amtEl.value);
+  if(!parsed.ok){ toast(parsed.msg); amtEl.focus(); return; }
+  enforceLimit(noteEl, LIMITS.ledgerNote);
+  var note = noteEl.value.trim();
+  state.ledger.push({ id:uid('l'), type:state.ledgerType === 'in' ? 'in' : 'out', amount:parsed.value, note:note });
+  amtEl.value = ''; noteEl.value = '';
+  renderLedger();
+  state.dirty = true;
+  flushSave();
+  amtEl.focus();
+}
+function deleteLedgerEntry(id){
+  var i = -1;
+  for(var k = 0; k < state.ledger.length; k++){ if(state.ledger[k].id === id){ i = k; break; } }
+  if(i < 0) return;
+  state.ledger.splice(i, 1);
+  renderLedger();
+  state.dirty = true;
+  flushSave();
 }
 
 function renderDay(){
   var date = state.current, p = parseKey(date), y = p.y, m = p.m, d = p.d, w = p.w, idx = p.idx;
   var L = solar2lunar(y, m, d), moon = moonInfo(y, m, d, L);
   var evs = dayEvents(y, m, d, L), ti = termInfoFor(date);
-  var rec = state.days[date] || { remember:'', daily:'', income:'', expense:'', weather:[], wake:'', sleep:'', memos:[] };
+  var rec = state.days[date] || { remember:'', daily:'', ledger:[], weather:[], wake:'', sleep:'', memos:[] };
   state.weather = (rec.weather || []).slice(0, 2);
 
   var termChip = '';
@@ -2289,12 +2676,25 @@ function renderDay(){
     '</section>' +
 
     '<section class="sec sec-ledger">' +
-      '<div class="sec-head"><h2>收支</h2><span class="sec-sub">LEDGER</span></div>' +
-      '<div class="ledger-list">' +
-        '<div class="ledger-row"><span class="ledger-tag in">收入</span><input class="ledger-input" id="inIncome" type="text" maxlength="50" placeholder="今天进账…" autocomplete="off" aria-label="收入" spellcheck="false" value=""><span class="ledger-cnt" id="cntIncome">0/50</span></div>' +
-        '<div class="ledger-row"><span class="ledger-tag out">支出</span><input class="ledger-input" id="inExpense" type="text" maxlength="50" placeholder="今天花了…" autocomplete="off" aria-label="支出" spellcheck="false" value=""><span class="ledger-cnt" id="cntExpense">0/50</span></div>' +
-        '<div class="ledger-row time-row"><label class="time-cell"><span class="ledger-tag time">起床</span><input class="time-input" id="inWake" type="time" aria-label="起床时间" title="起床时间"></label><label class="time-cell"><span class="ledger-tag time">睡觉</span><input class="time-input" id="inSleep" type="time" aria-label="睡觉时间" title="睡觉时间"></label></div>' +
+      '<div class="sec-head"><h2>收支</h2><span class="sec-sub">LEDGER</span><span class="sec-count" id="cntLedger">0 / 50 笔</span></div>' +
+      '<div class="ledger-box">' +
+        '<div class="ledger-add" data-type="out">' +
+          '<div class="ledger-add-row">' +
+            '<div class="lg-types" role="group" aria-label="收支类型">' +
+              '<button class="lg-type" type="button" data-act="ledger-type" data-type="in" aria-pressed="false">收入</button>' +
+              '<button class="lg-type" type="button" data-act="ledger-type" data-type="out" aria-pressed="false">支出</button>' +
+            '</div>' +
+            '<label class="lg-amount-wrap"><span class="lg-yen">¥</span><input class="lg-amount" id="ledAmount" type="text" inputmode="decimal" maxlength="14" placeholder="0.00" autocomplete="off" aria-label="金额" spellcheck="false"></label>' +
+            '<button class="lg-add" type="button" data-act="ledger-add">记一笔</button>' +
+          '</div>' +
+          '<div class="ledger-add-row">' +
+            '<input class="lg-note" id="ledNote" type="text" maxlength="50" placeholder="备注（可不填，最多 50 字）" autocomplete="off" aria-label="备注" spellcheck="false">' +
+          '</div>' +
+        '</div>' +
+        '<div class="ledger-entries" id="ledgerEntries"></div>' +
+        '<div class="ledger-sum" id="ledgerSum" hidden></div>' +
       '</div>' +
+      '<div class="time-row"><label class="time-cell"><span class="ledger-tag time">起床</span><input class="time-input" id="inWake" type="time" aria-label="起床时间" title="起床时间"></label><label class="time-cell"><span class="ledger-tag time">睡觉</span><input class="time-input" id="inSleep" type="time" aria-label="睡觉时间" title="睡觉时间"></label></div>' +
     '</section>' +
 
     '<footer class="day-foot">' +
@@ -2309,13 +2709,11 @@ function renderDay(){
 
   var taR = $('#taRemember'), taD = $('#taDaily');
   taR.value = rec.remember; taD.value = rec.daily;
-  var inI = $('#inIncome'), inE = $('#inExpense');
-  if(inI) inI.value = rec.income || '';
-  if(inE) inE.value = rec.expense || '';
+  state.ledger = (rec.ledger || []).map(function(e){ return { id:e.id, type:e.type, amount:e.amount, note:e.note || '' }; });
   var inW = $('#inWake'), inS = $('#inSleep');
   if(inW) inW.value = rec.wake || '';
   if(inS) inS.value = rec.sleep || '';
-  updateLedgerCounter(inI, '#cntIncome'); updateLedgerCounter(inE, '#cntExpense');
+  renderLedger();
   state.memoRows = rec.memos.map(function(x){ return { t:x.t, d:!!x.d }; });
   if(!state.memoRows.length) state.memoRows.push({ t:'', d:false });
   renderMemos();
@@ -2342,8 +2740,8 @@ function flushSave(){
   if(!taR || !taD) return false;
   var date = state.current;
   var memos = state.memoRows.filter(function(m){ return m.t.trim() !== ''; }).map(function(m){ return { t:m.t, d:!!m.d }; });
-  var inI = $('#inIncome'), inE = $('#inExpense'), inW = $('#inWake'), inS = $('#inSleep');
-  var rec = normalizeDay({ remember:taR.value, daily:taD.value, income:(inI ? inI.value : ''), expense:(inE ? inE.value : ''), wake:(inW ? inW.value : ''), sleep:(inS ? inS.value : ''), memos:memos, weather:state.weather });
+  var inW = $('#inWake'), inS = $('#inSleep');
+  var rec = normalizeDay({ remember:taR.value, daily:taD.value, ledger:state.ledger, wake:(inW ? inW.value : ''), sleep:(inS ? inS.value : ''), memos:memos, weather:state.weather });
   if(rec) state.days[date] = rec; else delete state.days[date];
   state.dirty = false;
   var ok = saveDays();
@@ -2512,10 +2910,8 @@ function onPaperInput(e){
     autoGrow(t); scheduleSave();
   } else if(t.classList && t.classList.contains('memo-input')){
     onMemoInput(t);
-  } else if(t.classList && t.classList.contains('ledger-input')){
-    enforceLimit(t, LIMITS.ledger);
-    updateLedgerCounter(t, t.id === 'inIncome' ? '#cntIncome' : '#cntExpense');
-    scheduleSave();
+  } else if(t.classList && t.classList.contains('lg-note')){
+    enforceLimit(t, LIMITS.ledgerNote);
   } else if(t.classList && t.classList.contains('time-input')){
     scheduleSave();
   }
@@ -2534,6 +2930,9 @@ function onPaperClick(e){
   else if(act === 'memo-add'){ addMemoRow(); }
   else if(act === 'memo-toggle'){ var row = btn.closest('.memo-row'); if(row) toggleMemo(+row.dataset.i); }
   else if(act === 'memo-del'){ var row2 = btn.closest('.memo-row'); if(row2) deleteMemoRow(+row2.dataset.i); }
+  else if(act === 'ledger-type'){ pickLedgerType(btn.dataset.type); }
+  else if(act === 'ledger-add'){ addLedgerEntry(); }
+  else if(act === 'ledger-del'){ deleteLedgerEntry(btn.dataset.id); }
   else if(act === 'wx-toggle'){ toggleWeatherMenu(); }
   else if(act === 'wx-pick'){ pickWeather(btn.dataset.wx); }
   else if(act === 'wx-clear'){ clearWeather(); }
@@ -2700,7 +3099,7 @@ function switchTab(tab){
   $$('.pane').forEach(function(p){ p.classList.toggle('active', p.dataset.pane === tab); });
   if(tab === 'bg') renderSwatches();
   if(tab === 'font') applyFont();
-  if(tab === 'plan') renderPlan();
+  if(tab === 'plan'){ renderPlan(); renderCards(); renderCardDateDefault(false); }
   if(tab === 'backup') updateBackupSummary();
 }
 function openDrawer(tab){
@@ -2823,6 +3222,7 @@ async function exportBackup(){
   if(!state.photoReady){ toast('照片库还在读取，请稍候再导出备份'); return; }
   flushSave();
   commitPlan();
+  commitCards();
   var full = [];
   try{ full = await PhotoStore.allFull(); }catch(e){ toast('读取照片失败，未导出，请重试'); return; }
   var images = full.filter(function(r){
@@ -2834,6 +3234,7 @@ async function exportBackup(){
     app:'riji-2027', v:1, year:YEAR, exportedAt:new Date().toISOString(),
     days:state.days,
     plan:state.plan,
+    cards:state.cards,
     prefs:{ bgId:state.prefs.bgId, font:state.prefs.font, customBgs:state.prefs.customBgs },
     images:images
   };
@@ -2882,7 +3283,8 @@ function normalizeBackup(obj){
   var avail = new Set(images.filter(function(im){ return im.date === BG_DATE; }).map(function(im){ return im.id; }));
   var prefs = normalizePrefs(obj.prefs, avail);
   var plan = normalizePlan(obj.plan);
-  return { days:days, images:images, prefs:prefs, plan:plan };
+  var cards = normalizeCards(obj.cards);
+  return { days:days, images:images, prefs:prefs, plan:plan, cards:cards };
 }
 async function applyImport(data){
   closeOverlays();
@@ -2894,14 +3296,16 @@ async function applyImport(data){
   state.plan = data.plan || [];
   state.planRows = state.plan.map(function(pp){ return { t:pp.t, s:pp.s }; });
   if(!state.planRows.length) state.planRows.push({ t:'', s:0 });
+  if(state.cardsTimer){ clearTimeout(state.cardsTimer); state.cardsTimer = null; }
+  state.cards = data.cards || [];
   state.bgData = {}; state.photoGroups = {}; state.photoMeta = []; state.bgMeta = {}; state.shotToken++;
   state.prefs.bgId = data.prefs.bgId; state.prefs.font = data.prefs.font; state.prefs.customBgs = data.prefs.customBgs;
-  saveDays(); savePlan(); savePrefs();
+  saveDays(); savePlan(); saveCards(); savePrefs();
   await loadPhotoMeta(); await ensureBgData();
   applyFont(); await applyBg();
   var p = parseKey(state.current); state.calView = { y:p.y, m:p.m };
-  renderSwatches(); renderPlan(); renderCalendar(); renderStats(); renderDay(); updateNav(); updateBackupSummary();
-  toast('已导入备份：' + Object.keys(state.days).length + ' 天记录 · ' + totalPhotos() + ' 张照片' + (state.plan.length ? ' · ' + state.plan.length + ' 项计划' : ''), 3400);
+  renderSwatches(); renderPlan(); renderCards(); renderCardDateDefault(true); renderCalendar(); renderStats(); renderDay(); updateNav(); updateBackupSummary();
+  toast('已导入备份：' + Object.keys(state.days).length + ' 天记录 · ' + totalPhotos() + ' 张照片' + (state.plan.length ? ' · ' + state.plan.length + ' 项计划' : '') + (state.cards.length ? ' · ' + state.cards.length + ' 张卡片' : ''), 3400);
 }
 async function handleImportFile(file){
   if(!file) return;
@@ -2915,10 +3319,10 @@ async function handleImportFile(file){
   catch(e){ toast((e && e.message) || '导入失败：备份格式不正确', 3400); return; }
   var nDays = Object.keys(parsed.days).length;
   var nPhotos = parsed.images.filter(function(im){ return im.date !== BG_DATE; }).length;
-  var nPlan = parsed.plan.length;
+  var nPlan = parsed.plan.length, nCards = parsed.cards.length;
   var ok = await askConfirm({
     title:'导入备份',
-    text:'将用备份覆盖 2027 年的全部文字、照片、年度计划与设置（备份含 ' + nDays + ' 天记录、' + nPhotos + ' 张照片、' + nPlan + ' 项计划）。当前内容会被替换。',
+    text:'将用备份覆盖 2027 年的全部文字、照片、年度计划、记事卡片与设置（备份含 ' + nDays + ' 天记录、' + nPhotos + ' 张照片、' + nPlan + ' 项计划、' + nCards + ' 张卡片）。当前内容会被替换。',
     okText:'覆盖并导入', danger:true
   });
   if(ok) await applyImport(parsed);
@@ -2929,7 +3333,7 @@ async function clearYear(){
   flushSave();
   var ok = await askConfirm({
     title:'清空 2027 年内容？',
-    text:'将删除 2027 年的全部文字、照片、收支、天气与年度计划，背景和字体设置保留。此操作无法撤销，建议先导出备份。',
+    text:'将删除 2027 年的全部文字、照片、收支、天气、年度计划与记事卡片，背景和字体设置保留。此操作无法撤销，建议先导出备份。',
     okText:'确认清空', danger:true
   });
   if(!ok) return;
@@ -2940,12 +3344,14 @@ async function clearYear(){
   }catch(e){ toast('清空失败，请重试'); return; }
   state.days = {}; state.dirty = false;
   state.plan = []; state.planRows = [{ t:'', s:0 }];
+  if(state.cardsTimer){ clearTimeout(state.cardsTimer); state.cardsTimer = null; }
+  state.cards = [];
   if(state.saveTimer){ clearTimeout(state.saveTimer); state.saveTimer = null; }
-  saveDays(); savePlan();
+  saveDays(); savePlan(); saveCards();
   state.shotToken++;
   await loadPhotoMeta();
   var p = parseKey(state.current); state.calView = { y:p.y, m:p.m };
-  renderPlan(); renderCalendar(); renderStats(); renderDay(); updateNav(); updateBackupSummary();
+  renderPlan(); renderCards(); renderCardDateDefault(true); renderCalendar(); renderStats(); renderDay(); updateNav(); updateBackupSummary();
   toast('已清空 2027 年内容');
 }
 
@@ -2998,12 +3404,40 @@ function bindStaticEvents(){
       if(state.planRows.length < LIMITS.planCount) addPlanRow(); else t.blur();
     }
   });
+  $('#addCard').addEventListener('click', addCard);
+  $('#cardText').addEventListener('input', function(){ enforceLimit(this, LIMITS.card); updateCardTextCounter(); autoGrow(this); });
+  $('#cardText').addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); addCard(); }
+  });
+  $('#cardDate').addEventListener('change', function(){
+    if(!isDateKey(this.value)){ toast('日期需在 2027 年内'); this.value = defaultCardDate(); }
+  });
+  $('#cardList').addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('[data-act="card-del"]') : null;
+    if(btn) deleteCard(btn.dataset.id);
+  });
+  $('#cardList').addEventListener('input', function(e){
+    var t = e.target; if(t && t.classList && t.classList.contains('card-text')) onCardTextInput(t);
+  });
+  $('#cardList').addEventListener('change', function(e){
+    var t = e.target; if(t && t.classList && t.classList.contains('card-date')) onCardDateChange(t);
+  });
+  $('#cardList').addEventListener('focusout', function(e){
+    var t = e.target; if(t && t.classList && t.classList.contains('card-text')) onCardBlur(t);
+  });
   $('#paperIn').addEventListener('keydown', function(e){
     var t = e.target;
-    if(e.key === 'Enter' && t && t.classList && t.classList.contains('memo-input') && !e.isComposing){
+    if(e.key !== 'Enter' || !t || !t.classList || e.isComposing) return;
+    if(t.classList.contains('memo-input')){
       e.preventDefault();
       if(state.memoRows.length < LIMITS.memoCount) addMemoRow();
       else t.blur();
+    } else if(t.classList.contains('lg-amount')){
+      e.preventDefault();
+      var nt = $('#ledNote'); if(nt) nt.focus();
+    } else if(t.classList.contains('lg-note')){
+      e.preventDefault();
+      addLedgerEntry();
     }
   });
 
@@ -3128,9 +3562,9 @@ function bindStaticEvents(){
     if(r) autoGrow(r);
     if(d) autoGrow(d);
   });
-  window.addEventListener('pagehide', function(){ try{ flushSave(); commitPlan(); }catch(e){} });
-  window.addEventListener('beforeunload', function(){ try{ flushSave(); commitPlan(); }catch(e){} });
-  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden'){ try{ flushSave(); commitPlan(); }catch(e){} } });
+  window.addEventListener('pagehide', function(){ try{ flushSave(); commitPlan(); commitCards(); }catch(e){} });
+  window.addEventListener('beforeunload', function(){ try{ flushSave(); commitPlan(); commitCards(); }catch(e){} });
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden'){ try{ flushSave(); commitPlan(); commitCards(); }catch(e){} } });
 }
 
 /* ==================================================================
@@ -3162,16 +3596,19 @@ function init(){
   state.plan = loadPlanFromStorage();
   state.planRows = state.plan.map(function(pp){ return { t:pp.t, s:pp.s }; });
   if(!state.planRows.length) state.planRows.push({ t:'', s:0 });
+  state.cards = loadCardsFromStorage();
   bindStaticEvents();
   applyFont();
   applyBg();
   renderSwatches();
   renderPlan();
+  renderCards();
   var tk = realTodayKey(), initial;
   if(isDateKey(tk)) initial = tk;
   else if(isDateKey(state.prefs.lastDate)) initial = state.prefs.lastDate;
   else initial = YEAR + '-01-01';
   state.current = initial;
+  renderCardDateDefault(true);
   var p = parseKey(initial); state.calView = { y:p.y, m:p.m };
   renderCalendar(); renderStats(); renderDay(); updateNav(); updateBackupSummary();
   if(state.prefs.lastDate !== initial){ state.prefs.lastDate = initial; savePrefs(); }

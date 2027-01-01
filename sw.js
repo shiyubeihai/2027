@@ -2,8 +2,8 @@
    策略：缓存优先 + 后台更新（stale-while-revalidate）
    - 核心文件（index.html、manifest）必须缓存成功才安装；图标、圆体字体逐个尽力缓存，缺一个不影响安装
    - 导航请求优先回缓存；断网时回退到缓存的 index.html，不会白屏
-   改了页面内容不必动这里，下次打开自动换新；只有想强制所有设备立刻换新时，才把 CACHE 的 v7 改成 v8、v9…… */
-const CACHE = 'riji-2027-v7';
+   改了页面内容不必动这里，下次打开自动换新；只有想强制所有设备立刻换新时，才把 CACHE 的 v8 改成 v9、v10…… */
+const CACHE = 'riji-2027-v8';
 
 const CORE = [
   './index.html',
