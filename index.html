@@ -13,7 +13,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F6F0E2">
 <meta name="author" content="始于北海">
-<meta name="version" content="1.7.0">
+<meta name="version" content="1.8.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="2027 日志本">
@@ -560,6 +560,41 @@
   .note-del:hover{color:var(--danger);background:var(--wash)}
   .note-text{display:block;width:100%;min-height:30px;border:0;background:transparent;outline:none;padding:2px 0 3px;font-family:inherit;font-size:15px;line-height:1.5;color:var(--ink);caret-color:var(--accent);resize:none;overflow:hidden}
   .note-text::placeholder{color:var(--ink-3);opacity:.72}
+  /* 搜索（计划页顶部） */
+  .sch-box{margin:0 0 16px}
+  .sch-field{display:flex;align-items:center;gap:7px;height:40px;padding:0 10px 0 11px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2)}
+  .sch-field:focus-within{border-color:var(--accent);background:var(--surface)}
+  .sch-ico{width:16px;height:16px;flex:none;stroke:var(--ink-3);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .sch-field:focus-within .sch-ico{stroke:var(--accent)}
+  .sch-input{flex:1;min-width:0;height:36px;border:0;background:transparent;outline:none;padding:0;font-family:inherit;font-size:15px;color:var(--ink);caret-color:var(--accent)}
+  .sch-input::placeholder{color:var(--ink-3);opacity:.72}
+  .sch-input::-webkit-search-cancel-button,.sch-input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+  .sch-clear{flex:none;width:24px;height:24px;border:0;border-radius:50%;background:var(--surface-solid);color:var(--ink-2);font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0 0 2px}
+  .sch-clear[hidden]{display:none}
+  .sch-clear:hover{color:var(--accent);background:var(--wash)}
+  .sch-tip{margin:7px 0 0;font-size:11px;line-height:1.6;color:var(--ink-3);letter-spacing:.01em}
+  .pane.searching .sch-tip{display:none}
+  .sch-panel{margin-top:2px}
+  .sch-panel[hidden]{display:none}
+  .sch-status{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:11px;color:var(--ink-3);letter-spacing:.03em;margin-bottom:8px;line-height:1.5}
+  .sch-status:empty{display:none}
+  .sch-list{display:flex;flex-direction:column;gap:7px}
+  .sch-item{
+    display:block;width:100%;text-align:left;padding:9px 11px 10px;border:1px solid var(--line);border-radius:11px;
+    background:var(--surface-2);color:var(--ink);
+  }
+  .sch-item:hover{border-color:var(--accent);background:var(--surface)}
+  .sch-meta{display:flex;align-items:center;gap:7px;margin-bottom:4px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+  .sch-when{font-size:11px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .sch-kind{flex:none;font-size:10px;color:var(--accent);background:var(--accent-soft);padding:2px 6px;border-radius:6px;line-height:1.3;letter-spacing:.04em}
+  .sch-snip{display:block;font-size:13px;line-height:1.65;color:var(--ink-2);word-break:break-word;overflow-wrap:anywhere}
+  .sch-hl{background:transparent;color:var(--accent);font-weight:700;padding:0;border-bottom:1.5px solid var(--accent-2)}
+  .sch-empty{padding:18px 8px 16px;text-align:center;font-size:12.5px;line-height:1.8;color:var(--ink-3)}
+  .sch-empty b{font-weight:600;color:var(--ink-2);word-break:break-all}
+  @keyframes schGlow{0%{box-shadow:0 0 0 0 var(--accent-soft)}22%{box-shadow:0 0 0 6px var(--accent-soft)}100%{box-shadow:0 0 0 0 var(--accent-soft)}}
+  .sec.sch-target{border-radius:8px;animation:schGlow 1.8s ease}
+  @keyframes schRing{0%{box-shadow:0 0 0 0 var(--accent-soft)}22%{box-shadow:0 0 0 3px var(--accent-2)}100%{box-shadow:0 0 0 0 var(--accent-soft)}}
+  .note-card.sch-target,.plan-row.sch-target{animation:schRing 1.8s ease}
   .pane{display:none}
   .pane.active{display:block}
   .pane-title{font-size:13.5px;font-weight:650;color:var(--ink);margin:0 0 4px;letter-spacing:.03em}
@@ -999,6 +1034,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </section>
 
     <section class="pane" data-pane="plan" role="tabpanel">
+      <div class="sch-box">
+        <label class="sch-field">
+          <svg class="sch-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg>
+          <input class="sch-input" id="searchInput" type="search" maxlength="60" placeholder="搜索历史：记得、日常、卡片…" autocomplete="off" enterkeyhint="search" aria-label="搜索历史内容" spellcheck="false">
+          <button class="sch-clear" id="searchClear" type="button" aria-label="清除搜索" title="清除" hidden>×</button>
+        </label>
+        <p class="sch-tip">可搜记得、日常、备忘、收支、卡片与计划；多个关键词用空格隔开，只查本机内容。</p>
+      </div>
+      <div class="sch-panel" id="searchPanel" hidden>
+        <div class="sch-status" id="searchStatus" role="status" aria-live="polite"></div>
+        <div class="sch-list" id="searchList"></div>
+      </div>
+      <div id="planNormal">
       <div class="plan-head"><p class="pane-title">年度计划</p><span class="plan-count" id="cntPlan">0 / 20</span></div>
       <p class="pane-desc">写下 2027 年想完成的几件事，最多 20 项；每项后面勾选状态：未开始、进行中、已完成。</p>
       <div class="plan-list" id="planList"></div>
@@ -1017,6 +1065,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
       </div>
       <div class="note-list" id="cardList"></div>
+      </div>
     </section>
 
     <section class="pane" data-pane="backup" role="tabpanel">
@@ -1033,7 +1082,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </section>
 
   </div>
-  <div class="drawer-foot"><span>版本 <b id="aboutVer">1.7.0</b></span><i aria-hidden="true"></i><span>© 始于北海</span></div>
+  <div class="drawer-foot"><span>版本 <b id="aboutVer">1.8.0</b></span><i aria-hidden="true"></i><span>© 始于北海</span></div>
 </aside>
 
 <!-- 图片灯箱 -->
@@ -1072,8 +1121,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* ==================================================================
    基础常量
    ================================================================== */
-var YEAR = 2027, TOTAL_DAYS = 365, APP_VERSION = '1.7.0';
-var LIMITS = { remember:500, daily:500, memoCount:6, memo:50, ledgerCount:50, ledgerNote:50, ledgerMax:9999999999, planCount:20, plan:50, cardCount:500, card:50, photos:4, imgBytes:500000, bgBytes:300*1024, customBgs:12 };
+var YEAR = 2027, TOTAL_DAYS = 365, APP_VERSION = '1.8.0';
+var LIMITS = { remember:500, daily:500, memoCount:6, memo:50, ledgerCount:50, ledgerNote:50, ledgerMax:9999999999, planCount:20, plan:50, cardCount:500, card:50, search:60, searchCap:100, photos:4, imgBytes:500000, bgBytes:300*1024, customBgs:12 };
 var DAYS_KEY = 'riji.2027.days.v1';
 var PREFS_KEY = 'riji.2027.prefs.v1';
 var PLAN_KEY = 'riji.2027.plan.v1';
@@ -1895,6 +1944,7 @@ var state = {
   photoMeta:[], photoGroups:{}, bgMeta:{}, bgData:{},
   photoReady:false, currentShots:[], shotsLoading:false, shotToken:0, photoBusy:false, photoBusyDate:null,
   memoRows:[], weather:[], plan:[], planRows:[], ledger:[], ledgerType:'out', cards:[], cardsTimer:null,
+  searchTimer:null, searchComposing:false, searchQuery:'',
   saveTimer:null, dirty:false, lbIdx:0
 };
 var modalResolve = null, toastTimer = null, lastLimitToast = 0;
@@ -2255,6 +2305,198 @@ function deleteCard(id){
   state.cards.splice(i, 1);
   commitCards();
   renderCards();
+}
+
+/* ==================================================================
+   搜索（设置 → 计划顶部；只在 2027 年的本机内容里查）
+   ================================================================== */
+function escapeSearchRegExp(s){
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+function searchTerms(q){
+  var seen = {}, out = [];
+  String(q == null ? '' : q).toLowerCase().split(/\s+/).forEach(function(t){
+    if(!t || seen[t]) return;
+    seen[t] = 1; out.push(t);
+  });
+  return out;
+}
+function searchHit(terms, text, extra){
+  var hay = String(extra == null ? text : extra).toLowerCase();
+  for(var i = 0; i < terms.length; i++){ if(hay.indexOf(terms[i]) < 0) return false; }
+  return true;
+}
+function highlightSearchText(text, terms){
+  var raw = String(text == null ? '' : text);
+  if(!terms.length) return escHtml(raw);
+  var sorted = terms.slice().sort(function(a, b){ return b.length - a.length; });
+  var re = new RegExp('(' + sorted.map(escapeSearchRegExp).join('|') + ')', 'gi');
+  var parts = raw.split(re), out = '';
+  for(var i = 0; i < parts.length; i++){
+    if(!parts[i]) continue;
+    out += (i % 2 === 1) ? '<mark class="sch-hl">' + escHtml(parts[i]) + '</mark>' : escHtml(parts[i]);
+  }
+  return out;
+}
+function makeSearchSnippet(text, terms, maxChars){
+  var raw = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+  var chars = Array.from(raw);
+  if(chars.length <= maxChars) return raw;
+  var lower = raw.toLowerCase(), pos = -1;
+  terms.forEach(function(t){ var i = lower.indexOf(t); if(i >= 0 && (pos < 0 || i < pos)) pos = i; });
+  if(pos < 0) return chars.slice(0, maxChars).join('') + '…';
+  var ci = Array.from(raw.slice(0, pos)).length;
+  var start = Math.max(0, ci - 14);
+  var end = Math.min(chars.length, start + maxChars);
+  if(end - start < maxChars) start = Math.max(0, end - maxChars);
+  return (start > 0 ? '…' : '') + chars.slice(start, end).join('') + (end < chars.length ? '…' : '');
+}
+function searchDateLabel(date){
+  return isDateKey(date) ? date + ' ' + WEEK_S[parseKey(date).w] : '';
+}
+function collectSearchResults(terms){
+  var hits = [];
+  Object.keys(state.days).forEach(function(date){
+    var rec = state.days[date]; if(!rec || !isDateKey(date)) return;
+    var when = searchDateLabel(date);
+    if(rec.remember && searchHit(terms, rec.remember)){
+      hits.push({ rank:0, seq:0, kind:'day', date:date, anchor:'.sec-remember', type:'记得', when:when, text:rec.remember });
+    }
+    if(rec.daily && searchHit(terms, rec.daily)){
+      hits.push({ rank:1, seq:0, kind:'day', date:date, anchor:'.sec-daily', type:'日常', when:when, text:rec.daily });
+    }
+    (rec.memos || []).forEach(function(m, i){
+      if(m && m.t && searchHit(terms, m.t)){
+        hits.push({ rank:2, seq:i, kind:'day', date:date, anchor:'.sec-memo', type:'备忘', when:when, text:m.t });
+      }
+    });
+    (rec.ledger || []).forEach(function(e, i){
+      var tag = e.type === 'in' ? '收入' : '支出';
+      var amt = fmtCents(Math.round((+e.amount || 0) * 100));
+      var display = tag + ' ¥' + amt + (e.note ? ' · ' + e.note : '');
+      var hay = display + ' ' + amt + ' ' + String(e.amount);
+      if(searchHit(terms, display, hay)){
+        hits.push({ rank:10, seq:i, kind:'day', date:date, anchor:'.sec-ledger', type:'收支', when:when, text:display });
+      }
+    });
+  });
+  state.cards.forEach(function(c, i){
+    if(c && c.t && searchHit(terms, c.t)){
+      hits.push({ rank:100, seq:i, kind:'card', date:c.date, id:c.id, type:'卡片', when:searchDateLabel(c.date), text:c.t, ts:+c.ts || 0 });
+    }
+  });
+  state.plan.forEach(function(pp, i){
+    if(pp && pp.t && searchHit(terms, pp.t)){
+      hits.push({ rank:200, seq:i, kind:'plan', date:'', id:String(i), type:'计划', when:'年度计划', text:pp.t });
+    }
+  });
+  hits.sort(function(a, b){
+    var ap = a.rank >= 200, bp = b.rank >= 200;
+    if(ap !== bp) return ap ? 1 : -1;
+    if(ap) return a.seq - b.seq;
+    if(a.date !== b.date) return a.date < b.date ? 1 : -1;
+    if(a.rank !== b.rank) return a.rank - b.rank;
+    if(a.rank === 100 && a.ts !== b.ts) return (b.ts || 0) - (a.ts || 0);
+    return a.seq - b.seq;
+  });
+  return hits;
+}
+function searchItemHTML(h, terms){
+  var attrs = ' data-kind="' + h.kind + '"';
+  if(h.date) attrs += ' data-date="' + h.date + '"';
+  if(h.anchor) attrs += ' data-anchor="' + h.anchor + '"';
+  if(h.id) attrs += ' data-id="' + escHtml(h.id) + '"';
+  var snippet = highlightSearchText(makeSearchSnippet(h.text, terms, 76), terms);
+  return '<button class="sch-item" type="button"' + attrs + '>' +
+    '<span class="sch-meta"><span class="sch-when">' + escHtml(h.when) + '</span><span class="sch-kind">' + escHtml(h.type) + '</span></span>' +
+    '<span class="sch-snip">' + snippet + '</span>' +
+  '</button>';
+}
+function updateSearchClear(){
+  var input = $('#searchInput'), btn = $('#searchClear');
+  if(btn) btn.hidden = !(input && input.value);
+}
+function runSearch(){
+  flushSave();
+  commitCards();
+  var input = $('#searchInput'); if(!input) return;
+  enforceLimit(input, LIMITS.search);
+  var q = input.value.trim(), terms = searchTerms(q);
+  var pane = document.querySelector('.pane[data-pane="plan"]');
+  var panel = $('#searchPanel'), normal = $('#planNormal');
+  var status = $('#searchStatus'), list = $('#searchList'), clearBtn = $('#searchClear');
+  if(clearBtn) clearBtn.hidden = !q;
+  if(!terms.length){
+    var was = pane && pane.classList.contains('searching');
+    if(panel) panel.hidden = true;
+    if(normal) normal.hidden = false;
+    if(pane) pane.classList.remove('searching');
+    if(status) status.textContent = '';
+    if(list) list.innerHTML = '';
+    state.searchQuery = '';
+    if(was){ renderPlan(); renderCards(); }
+    return;
+  }
+  state.searchQuery = q;
+  if(panel) panel.hidden = false;
+  if(normal) normal.hidden = true;
+  if(pane) pane.classList.add('searching');
+  var scroller = document.querySelector('.drawer-body'); if(scroller) scroller.scrollTop = 0;
+  var hits = collectSearchResults(terms);
+  if(!hits.length){
+    if(status) status.textContent = '';
+    if(list) list.innerHTML = '<div class="sch-empty">没有找到包含 <b>「' + escHtml(q) + '」</b> 的内容。<br>试试减少关键词，或换一个说法。</div>';
+    return;
+  }
+  var shown = hits.slice(0, LIMITS.searchCap);
+  if(status){
+    status.textContent = '找到 ' + hits.length + ' 条结果' + (hits.length > shown.length ? '，仅显示前 ' + LIMITS.searchCap + ' 条，可以多加一个关键词缩小范围' : '');
+  }
+  if(list) list.innerHTML = shown.map(function(h){ return searchItemHTML(h, terms); }).join('');
+}
+function scheduleSearch(){
+  if(state.searchTimer){ clearTimeout(state.searchTimer); state.searchTimer = null; }
+  var input = $('#searchInput'); if(!input) return;
+  if(!input.value.trim()){ runSearch(); return; }
+  state.searchTimer = setTimeout(function(){ state.searchTimer = null; runSearch(); }, 140);
+}
+function resetSearch(focusInput){
+  if(state.searchTimer){ clearTimeout(state.searchTimer); state.searchTimer = null; }
+  state.searchComposing = false;
+  var input = $('#searchInput');
+  if(input && input.value !== '') input.value = '';
+  runSearch();
+  if(focusInput && input) input.focus();
+}
+function scrollToTarget(el){
+  if(!el) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try{ el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'center' }); }catch(e){ el.scrollIntoView(); }
+  el.classList.remove('sch-target'); void el.offsetWidth; el.classList.add('sch-target');
+  setTimeout(function(){ el.classList.remove('sch-target'); }, 1900);
+}
+function openSearchResult(btn){
+  if(!btn) return;
+  var kind = btn.dataset.kind, date = btn.dataset.date, anchor = btn.dataset.anchor, id = btn.dataset.id;
+  if(kind === 'day' && isDateKey(date)){
+    closeOverlays();
+    var same = date === state.current;
+    if(!same) goTo(date, { dir: date > state.current ? 1 : -1 });
+    setTimeout(function(){ scrollToTarget(document.querySelector('#paperIn ' + anchor)); }, same ? 70 : 150);
+  } else if(kind === 'card' && id){
+    resetSearch(false);
+    setTimeout(function(){
+      var el = null;
+      $$('#cardList .note-card').forEach(function(c){ if(c.dataset.id === id) el = c; });
+      if(el) scrollToTarget(el);
+    }, 60);
+  } else if(kind === 'plan' && id !== undefined){
+    resetSearch(false);
+    setTimeout(function(){
+      var el = document.querySelector('#planList .plan-row[data-i="' + id + '"]');
+      if(el) scrollToTarget(el);
+    }, 60);
+  }
 }
 
 /* ==================================================================
@@ -3099,7 +3341,7 @@ function switchTab(tab){
   $$('.pane').forEach(function(p){ p.classList.toggle('active', p.dataset.pane === tab); });
   if(tab === 'bg') renderSwatches();
   if(tab === 'font') applyFont();
-  if(tab === 'plan'){ renderPlan(); renderCards(); renderCardDateDefault(false); }
+  if(tab === 'plan'){ resetSearch(false); renderPlan(); renderCards(); renderCardDateDefault(false); }
   if(tab === 'backup') updateBackupSummary();
 }
 function openDrawer(tab){
@@ -3403,6 +3645,31 @@ function bindStaticEvents(){
       e.preventDefault();
       if(state.planRows.length < LIMITS.planCount) addPlanRow(); else t.blur();
     }
+  });
+  var searchInput = $('#searchInput');
+  searchInput.addEventListener('compositionstart', function(){ state.searchComposing = true; });
+  searchInput.addEventListener('compositionend', function(){ state.searchComposing = false; scheduleSearch(); });
+  searchInput.addEventListener('input', function(){
+    enforceLimit(this, LIMITS.search);
+    updateSearchClear();
+    if(state.searchComposing) return;
+    scheduleSearch();
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.isComposing) return;
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      if(state.searchTimer){ clearTimeout(state.searchTimer); state.searchTimer = null; }
+      runSearch();
+    } else if(e.key === 'Escape' && this.value){
+      e.preventDefault(); e.stopPropagation();
+      resetSearch(true);
+    }
+  });
+  $('#searchClear').addEventListener('click', function(){ resetSearch(true); });
+  $('#searchList').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.sch-item') : null;
+    if(b) openSearchResult(b);
   });
   $('#addCard').addEventListener('click', addCard);
   $('#cardText').addEventListener('input', function(){ enforceLimit(this, LIMITS.card); updateCardTextCounter(); autoGrow(this); });
